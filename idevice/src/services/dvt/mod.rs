@@ -89,7 +89,7 @@ impl crate::IdeviceService for remote_server::RemoteServerClient<Box<dyn ReadWri
                         .get_socket()
                         .ok_or(IdeviceError::NoEstablishedConnection)?;
 
-                    lockdown.shutdown().await?;
+                    let _ = lockdown.shutdown().await;
 
                     return Ok(remote_server::RemoteServerClient::new(socket));
                 }
@@ -99,7 +99,7 @@ impl crate::IdeviceService for remote_server::RemoteServerClient<Box<dyn ReadWri
             }
         }
 
-        lockdown.shutdown().await?;
+        let _ = lockdown.shutdown().await;
         Err(last_err.unwrap_or(IdeviceError::ServiceNotFound))
     }
 

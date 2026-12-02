@@ -115,7 +115,7 @@ impl AfcClient {
                 .await?;
         }
 
-        lockdown.shutdown().await?;
+        let _ = lockdown.shutdown().await;
 
         Self::from_stream(idevice).await
     }

@@ -458,7 +458,7 @@ async fn connect_dtx_service(
                         .await?;
                 }
 
-                lockdown.shutdown().await?;
+                let _ = lockdown.shutdown().await;
 
                 let socket = idevice
                     .get_socket()
@@ -2000,7 +2000,7 @@ impl XCUITestService {
                 .await?;
             let ver = lockdown.get_value(Some("ProductVersion"), None).await?;
 
-            lockdown.shutdown().await?;
+            let _ = lockdown.shutdown().await;
 
             ver.as_string()
                 .and_then(|s| s.split('.').next())

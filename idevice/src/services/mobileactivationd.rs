@@ -55,7 +55,7 @@ impl<'a> MobileActivationdClient<'a> {
 
             let res = lc.get_value(Some("ActivationState"), None).await?;
 
-            lc.shutdown().await?;
+            let _ = lc.shutdown().await;
 
             if let Some(v) = res.as_string() {
                 Ok(v.to_string())

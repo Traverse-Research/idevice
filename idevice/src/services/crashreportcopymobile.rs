@@ -154,9 +154,9 @@ pub async fn flush_reports(
         String::from_utf8_lossy(&res)
     );
 
-    lockdown.shutdown().await?;
+    let _ = lockdown.shutdown().await;
     if let Some(socket) = idevice.socket.as_mut() {
-        socket.shutdown().await?;
+        let _ = socket.shutdown().await;
     }
 
     if res[..4] == EXPECTED_FLUSH {
